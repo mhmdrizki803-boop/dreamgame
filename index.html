@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DreamGame — describe a game, play it</title>
+<meta name="description" content="Describe a game in one sentence and a Pollinations text model builds a playable browser game you can share.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="spark">✦</span> DreamGame</div>
+  <polli-connect budget="5" expiry="7" models="text" hide-buy-pollen></polli-connect>
+</header>
+<main>
+  <section class="intro">
+    <h1>Describe a game.<br><em>Play it.</em></h1>
+    <p>One sentence in, a tiny playable browser game out. Built with a Pollinations text model; you spend from your own pollen balance.</p>
+  </section>
+  <section class="maker">
+    <label for="prompt">What should the game be?</label>
+    <textarea id="prompt" rows="3" maxlength="400" placeholder="A cozy game where you catch falling stars in a paper boat…">A cozy game where you catch falling stars in a paper boat.</textarea>
+    <div class="examples">
+      <button class="chip" data-p="A one-button space dodger with asteroids and a score.">space dodger</button>
+      <button class="chip" data-p="A maze where you dodge ghosts and collect keys.">ghost maze</button>
+      <button class="chip" data-p="A tiny platformer where a cat jumps between rooftops.">rooftop cat</button>
+    </div>
+    <div class="row">
+      <button id="make" class="primary">Make my game</button>
+      <button id="again" disabled>Remix</button>
+      <span id="status" class="status">ready</span>
+    </div>
+  </section>
+  <section class="stage">
+    <div class="stage-head">
+      <span>Playable preview</span>
+      <span class="hint">click the game, then use arrows / WASD / touch</span>
+    </div>
+    <iframe id="game" title="Generated game" sandbox="allow-scripts" referrerpolicy="no-referrer"></iframe>
+  </section>
+  <section class="how">
+    <h2>How it works</h2>
+    <ol>
+      <li>Sign in with Pollinations (top right). The widget returns a scoped key; the app never sees your password.</li>
+      <li>Describe a game. A text model writes one self-contained HTML file — canvas, controls, score, restart.</li>
+      <li>The file runs in a sandboxed iframe. Remix it as many times as you like; each run is paid from your own balance.</li>
+    </ol>
+  </section>
+</main>
+<footer>Made for the <a href="https://github.com/pollinations/pollinations/issues/20021">#20021 quest</a> · <a href="https://pollinations.ai/?ref=dreamgame">Pollinations</a></footer>
+<script src="https://cdn.jsdelivr.net/npm/@pollinations/ui@0.1.0-alpha.41/dist/connect.js" defer></script>
+<script src="app.js" defer></script>
+</body>
+</html>
