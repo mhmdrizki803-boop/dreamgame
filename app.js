@@ -129,6 +129,7 @@ button{font:700 15px/1 ui-sans-serif;padding:12px 18px;border:0;border-radius:12
 
   function setGame(html) { el('game').srcdoc = html; }
   function status(t) { el('status').textContent = t; }
+  function statusHtml(html) { el('status').innerHTML = html; }
 
   async function generate() {
     const prompt = el('prompt').value.trim();
@@ -151,6 +152,10 @@ button{font:700 15px/1 ui-sans-serif;padding:12px 18px;border:0;border-radius:12
           max_tokens: 4000,
         }),
       });
+      if (res.status === 402) {
+        statusHtml('pollen kurang — <a href="https://enter.pollinations.ai/" target="_blank" rel="noopener">top up di dashboard</a>');
+        return;
+      }
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const data = await res.json();
       const text = data && data.choices && data.choices[0] && data.choices[0].message ? data.choices[0].message.content : '';
